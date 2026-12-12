@@ -5,8 +5,10 @@
 **Budget : 3 à 5 minutes par scène**, dix scènes choisies le jour même, en deux chapitres : les
 options de tarification (On-Demand, Savings Plans, Reserved Instances, Spot, Dedicated Instances,
 Dedicated Hosts) et les placement groups (cluster, spread, partition). Conçu pour **AWS Cloud
-Practitioner Essentials** et **AWS Discovery Day** ; les scènes marquées « approfondie » servent
-aussi dans des cours de plus haut niveau.
+Practitioner Essentials** et **AWS Discovery Day**, et aussi pour **AWS Technical Essentials**,
+**Architecting on AWS** et **Cloud Operations on AWS**. Les scènes marquées « approfondie » (3, 8
+et 10) sont écrites pour les cours de plus haut niveau : Architecting on AWS et Cloud Operations
+on AWS.
 
 **Le message :**
 - *Tarification :* le même serveur, la même grille. Ce qui change, c'est ce que vous promettez à
@@ -116,7 +118,9 @@ On-Demand = 100).
 | **Cloud Practitioner Essentials**, tarification EC2 | 1 → 4 → 5 → 6 | environ 16 min, sur la section |
 | Cloud Practitioner Essentials, court | 4 → 5 | 9 min |
 | **Discovery Day** | Accueil (l'hôtel) → 4, puis 7 | environ 10 min |
-| Architecting / Cloud Operations | 3 → 4, 8 → 9 → 10 | 9 + 10 min |
+| **AWS Technical Essentials**, module calcul | 1 → 4 → 5, puis 7 | environ 17 min |
+| **Architecting on AWS**, calcul (options d'achat, placement groups) | 3 → 4, puis 7 → 8 → 10 | 9 + 12 min |
+| **Cloud Operations on AWS**, coûts et résilience | 3 → 4 → 5, puis 7 → 10 | 13 + 9 min |
 
 ## Minute par minute (Cloud Practitioner Essentials, parcours court)
 

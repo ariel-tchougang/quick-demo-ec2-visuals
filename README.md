@@ -5,8 +5,9 @@
 **Budget: 3 to 5 minutes per scene**, ten scenes picked on the day, in two chapters: pricing
 options (On-Demand, Savings Plans, Reserved Instances, Spot, Dedicated Instances, Dedicated
 Hosts) and placement groups (cluster, spread, partition). Made for **AWS Cloud Practitioner
-Essentials** and **AWS Discovery Day**; the scenes marked "deeper" also work in higher-level
-courses.
+Essentials** and **AWS Discovery Day**, and also for **AWS Technical Essentials**,
+**Architecting on AWS** and **Cloud Operations on AWS**. The scenes marked "deeper" (3, 8 and 10)
+are written for the higher-level ones: Architecting on AWS and Cloud Operations on AWS.
 
 **The point:**
 - *Pricing:* same server, same price list. What changes is what you promise AWS: nothing, a
@@ -110,7 +111,9 @@ then follow the click path. Numbers below are in index mode (all On-Demand = 100
 | **Cloud Practitioner Essentials**, EC2 pricing | 1 → 4 → 5 → 6 | about 16 min, across the section |
 | Cloud Practitioner Essentials, short | 4 → 5 | 9 min |
 | **Discovery Day** | Home (the hotel) → 4, then 7 | about 10 min |
-| Architecting / Cloud Operations | 3 → 4, 8 → 9 → 10 | 9 + 10 min |
+| **AWS Technical Essentials**, compute module | 1 → 4 → 5, then 7 | about 17 min |
+| **Architecting on AWS**, compute (purchase options, placement groups) | 3 → 4, then 7 → 8 → 10 | 9 + 12 min |
+| **Cloud Operations on AWS**, cost and resilience | 3 → 4 → 5, then 7 → 10 | 13 + 9 min |
 
 ## Minute by minute (Cloud Practitioner Essentials, short path)
 
