@@ -245,8 +245,7 @@ quick-demo-ec2-visuals/
 │   ├── engine.test.js        un test par comportement affirmé par la page
 │   └── ui.test.js            affiche chaque scène, chaque combinaison, dans les deux langues et les deux modes de prix
 ├── fallback/en, fallback/fr  captures de chaque page, déjà jouée
-├── make-fallback.sh / .ps1   régénère les captures (Chrome ou Edge sans interface)
-└── PROPOSITIONS.md           le document de conception et les décisions
+└── make-fallback.sh / .ps1   régénère les captures (Chrome ou Edge sans interface)
 ```
 
 Lancez les tests avec Node.js 18 ou plus récent, depuis ce dossier :

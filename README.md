@@ -236,8 +236,7 @@ quick-demo-ec2-visuals/
 │   ├── engine.test.js        one test per behaviour the page claims
 │   └── ui.test.js            renders every scene, every combination, both languages and price modes
 ├── fallback/en, fallback/fr  screenshots of every page, already played
-├── make-fallback.sh / .ps1   regenerate the screenshots (headless Chrome or Edge)
-└── PROPOSITIONS.md           the design document and the decisions (French)
+└── make-fallback.sh / .ps1   regenerate the screenshots (headless Chrome or Edge)
 ```
 
 Run the tests with Node.js 18 or later, from this folder:
