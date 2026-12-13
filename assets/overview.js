@@ -1,10 +1,14 @@
-/* The home page: the two chapters, the hotel analogy, the numbers to remember. */
+/* The home page: the three chapters, the hotel analogy, the numbers to remember. */
 (function (global) {
   'use strict';
 
   const { tr, esc, md } = global.H;
 
   const TEASER = {
+    decode: { en: '`c7gn.xlarge`: series, generation, options, size. Let the room guess each part.', fr: '`c7gn.xlarge` : série, génération, options, taille. La salle devine chaque partie.' },
+    families: { en: 'Eight workloads of the coffee chain, six categories. Which resource runs out first?', fr: 'Huit charges de la chaîne de cafés, six catégories. Quelle ressource s’épuise en premier ?' },
+    processors: { en: 'One letter: `i`, `a` or `g`. And an AMI that refuses to boot.', fr: 'Une lettre : `i`, `a` ou `g`. Et une AMI qui refuse de démarrer.' },
+    credits: { en: 'A t3 at the lunch rush: throttled, or billed for its surplus?', fr: 'Une t3 au coup de feu de midi : bridée, ou facturée pour son surplus ?' },
     choose: { en: 'Three questions about a workload, six options. Which ones light up?', fr: 'Trois questions sur une charge, six options. Lesquelles s’allument ?' },
     ondemand: { en: 'A dev instance, billed per second. The one nobody stopped on Friday.', fr: 'Une instance de dev, facturée à la seconde. Celle que personne n’a arrêtée vendredi.' },
     commit: { en: 'Four ways to promise, one change of plan. Which discount survives?', fr: 'Quatre façons de s’engager, un changement de cap. Quelle remise survit ?' },
@@ -27,6 +31,9 @@
   ];
 
   const NUMBERS = [
+    ['6', { en: 'instance categories: general, compute, memory, storage, accelerated, HPC', fr: 'catégories d’instances : usage général, calcul, mémoire, stockage, accéléré, HPC' }],
+    ['2 / 4 / 8', { en: 'GiB per vCPU in C / M / R', fr: 'Gio par vCPU en C / M / R' }],
+    ['1', { en: 'CPU credit = 1 vCPU at 100 % for 1 minute', fr: 'crédit CPU = 1 vCPU à 100 % pendant 1 minute' }],
     ['72 %', { en: 'maximum discount: Standard RI, EC2 Instance Savings Plans', fr: 'remise maximale : RI Standard, EC2 Instance Savings Plans' }],
     ['66 %', { en: 'maximum discount: Convertible RI, Compute Savings Plans', fr: 'remise maximale : RI Convertible, Compute Savings Plans' }],
     ['90 %', { en: 'maximum discount: Spot', fr: 'remise maximale : Spot' }],
@@ -55,13 +62,15 @@
     return `
       <section class="hero">
         <h1>${tr({ en: 'EC2, visually', fr: 'EC2, en visuel' })}</h1>
-        <p class="lede">${md(tr({ en: 'The coffee chain runs its website, its loyalty app, its nightly statistics and its till software on Amazon EC2. Ten short simulations: how to pay for those servers, and where to put them. Every number is computed from the AWS rules: change a control, and the answer changes for real.', fr: 'La chaîne de cafés fait tourner son site, son appli fidélité, ses statistiques de nuit et son logiciel de caisse sur Amazon EC2. Dix courtes simulations : comment payer ces serveurs, et où les placer. Chaque chiffre est calculé à partir des règles d’AWS : changez un réglage, la réponse change vraiment.' }))}</p>
+        <p class="lede">${md(tr({ en: 'The coffee chain runs its website, its loyalty app, its nightly statistics and its till software on Amazon EC2. Fourteen short simulations: which servers to choose, how to pay for them, and where to put them. Every number is computed from the AWS rules: change a control, and the answer changes for real.', fr: 'La chaîne de cafés fait tourner son site, son appli fidélité, ses statistiques de nuit et son logiciel de caisse sur Amazon EC2. Quatorze courtes simulations : quels serveurs choisir, comment les payer, et où les placer. Chaque chiffre est calculé à partir des règles d’AWS : changez un réglage, la réponse change vraiment.' }))}</p>
       </section>
       <div class="ov-grid">
         <div>
-          ${chapter('pricing', { en: 'Chapter 1 · Pricing options', fr: 'Chapitre 1 · Options de tarification' },
+          ${chapter('instances', { en: 'Chapter 1 · Choosing an instance', fr: 'Chapitre 1 · Choisir l’instance' },
+            { en: '*Choose the family by the resource that runs out first; the size then doubles everything.*', fr: '*On choisit la famille d’après la ressource qui s’épuise en premier ; la taille, ensuite, double tout.*' })}
+          ${chapter('pricing', { en: 'Chapter 2 · Pricing options', fr: 'Chapitre 2 · Options de tarification' },
             { en: '*Same server, same price list. What changes is what you promise AWS: nothing, a term, a budget, or to accept being interrupted.*', fr: '*Le même serveur, la même grille. Ce qui change, c’est ce que vous promettez à AWS : rien, une durée, un budget, ou d’accepter d’être interrompu.*' })}
-          ${chapter('placement', { en: 'Chapter 2 · Placement groups', fr: 'Chapitre 2 · Placement groups' },
+          ${chapter('placement', { en: 'Chapter 3 · Placement groups', fr: 'Chapitre 3 · Placement groups' },
             { en: '*Close together for speed, or far apart to survive a failure: you choose what you can afford to lose.*', fr: '*Serrées pour la vitesse, ou éloignées pour survivre à une panne : vous choisissez ce que vous pouvez vous permettre de perdre.*' })}
         </div>
         <div class="ov-side">

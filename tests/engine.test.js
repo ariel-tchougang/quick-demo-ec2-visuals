@@ -7,7 +7,7 @@ const E = require('../assets/engine.js');
 
 const close = (a, b, eps) => assert.ok(Math.abs(a - b) < (eps || 1e-6), `${a} != ${b}`);
 
-// ------------------------------------------------------------------ scene 1: choose
+// ------------------------------------------------------------------ scene 5: choose
 
 test('an interruptible, steady workload fits Savings Plans and Spot', () => {
   const r = E.choose({ interrupt: 'yes', pattern: 'steady', constraint: 'none' });
@@ -27,7 +27,7 @@ test('compliance points to Dedicated Instances, per-core licences to Dedicated H
   assert.deepEqual(E.choose({ interrupt: 'no', pattern: 'steady', constraint: 'licences' }).best, ['host']);
 });
 
-// ------------------------------------------------------------------ scene 2: On-Demand
+// ------------------------------------------------------------------ scene 6: On-Demand
 
 test('office hours run 45 hours a week and cost about a quarter of 24/7', () => {
   const office = E.onDemand({ schedule: 'office', tests: 'none' });
@@ -54,7 +54,7 @@ test('a 40-second run is billed 60 seconds (per-second billing, 60-second minimu
   assert.equal(r.billedSec, r.runs * 60);
 });
 
-// ------------------------------------------------------------------ scene 3: commitment
+// ------------------------------------------------------------------ scene 7: commitment
 
 test('without any change, the average published discounts apply', () => {
   const one = E.commitment({ term: 1, event: 'none' });
@@ -83,7 +83,7 @@ test('moving Region or to Fargate/Lambda: only the Compute Savings Plan follows'
   });
 });
 
-// ------------------------------------------------------------------ scene 4: layers
+// ------------------------------------------------------------------ scene 8: layers
 
 test('no commitment and the batch On-Demand: the bill is the all On-Demand bill', () => {
   const r = E.layers({ commit: 0, term: 1, batch: 'od' });
@@ -115,7 +115,7 @@ test('the nightly batch on Spot costs less than on On-Demand', () => {
   assert.ok(E.layers({ commit: 6, term: 1, batch: 'spot' }).cost < E.layers({ commit: 6, term: 1, batch: 'od' }).cost);
 });
 
-// ------------------------------------------------------------------ scene 5: Spot
+// ------------------------------------------------------------------ scene 9: Spot
 
 test('the interruption notice comes two minutes before the instance stops', () => {
   const r = E.spot({ workload: 'web1', maxPrice: 'none' });
@@ -158,7 +158,7 @@ test('Spot stays well below On-Demand', () => {
   });
 });
 
-// ------------------------------------------------------------------ scene 6: tenancy
+// ------------------------------------------------------------------ scene 10: tenancy
 
 test('Dedicated Instances pay a $2 per hour fee per Region, whatever the count', () => {
   const r = E.tenancy({ tenancy: 'dedicated', n: 4, licence: 'included' });

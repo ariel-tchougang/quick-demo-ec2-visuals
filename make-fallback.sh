@@ -87,7 +87,7 @@ wait_for() {
   return 1
 }
 
-pages=(overview choose ondemand commit layers spot tenancy placement cluster spread partition)
+pages=(overview decode families processors credits choose ondemand commit layers spot tenancy placement cluster spread partition)
 failed=0
 
 for lang in en fr; do

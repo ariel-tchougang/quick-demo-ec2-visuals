@@ -1,4 +1,4 @@
-/* Chapter 1, scenes 1-6: pricing options. The numbers come from engine.js. */
+/* Chapter 2, scenes 5-10: pricing options. The numbers come from engine.js. */
 (function (global) {
   'use strict';
 
@@ -15,7 +15,7 @@
     ? tr(T('Dollars: m7i.large, us-east-1, Linux, list price $0.1008/h (checked 2026-12-12).', 'Dollars : m7i.large, us-east-1, Linux, prix public 0,1008 $/h (relevé le 2026-12-12).'))
     : tr(T('Index: the same usage, all On-Demand = 100. No Region needed.', 'Indice : le même usage, tout en On-Demand = 100. Sans Région.')));
 
-  // --- Scene 1: which option for which workload ---------------------------------------------------
+  // --- Scene 5: which option for which workload ---------------------------------------------------
 
   const OPT = {
     ondemand: { icon: '⏱️', name: 'On-Demand', commit: T('None', 'Aucun'), disc: '—', stop: T('No', 'Non'), iso: T('Shared', 'Partagée'),
@@ -44,6 +44,7 @@
   SCENES.push({
     id: 'choose',
     chapter: 'pricing',
+    chapterStart: true,
     minutes: 3,
     duration: 1600,
     title: T('Which option for which workload?', 'Quelle option pour quelle charge ?'),
@@ -99,7 +100,7 @@
     ],
   });
 
-  // --- Scene 2: On-Demand, per second -------------------------------------------------------------
+  // --- Scene 6: On-Demand, per second -------------------------------------------------------------
 
   SCENES.push({
     id: 'ondemand',
@@ -153,7 +154,7 @@
     ],
   });
 
-  // --- Scene 3: the commitment --------------------------------------------------------------------
+  // --- Scene 7: the commitment --------------------------------------------------------------------
 
   const CO = {
     od: { name: 'On-Demand', flex: T('Anything, anytime', 'Tout, à tout moment') },
@@ -227,7 +228,7 @@
     ],
   });
 
-  // --- Scene 4: cover the curve -------------------------------------------------------------------
+  // --- Scene 8: cover the curve -------------------------------------------------------------------
 
   SCENES.push({
     id: 'layers',
@@ -290,7 +291,7 @@
     ],
   });
 
-  // --- Scene 5: Spot ------------------------------------------------------------------------------
+  // --- Scene 9: Spot ------------------------------------------------------------------------------
 
   const WORK = {
     web1: T('The website, on one Spot instance', 'Le site, sur une seule instance Spot'),
@@ -393,7 +394,7 @@
     ],
   });
 
-  // --- Scene 6: tenancy ---------------------------------------------------------------------------
+  // --- Scene 10: tenancy ---------------------------------------------------------------------------
 
   const TEN = {
     shared: T('Shared (default)', 'Partagée (par défaut)'),

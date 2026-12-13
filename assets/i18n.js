@@ -102,7 +102,7 @@
 
   const UI = {
     title: { en: 'EC2, visually', fr: 'EC2, en visuel' },
-    subtitle: { en: 'Pricing options and placement groups · a simulation, no AWS call', fr: 'Options de tarification et placement groups · une simulation, aucun appel AWS' },
+    subtitle: { en: 'Instances, pricing, placement · a simulation, no AWS call', fr: 'Instances, tarification, placement · une simulation, aucun appel AWS' },
     overview: { en: 'Home', fr: 'Accueil' },
     language: { en: 'Language', fr: 'Langue' },
     themeToDark: { en: 'Switch to night mode', fr: 'Passer en mode nuit' },
@@ -112,6 +112,7 @@
     priceUsd: { en: '$', fr: '$' },
     priceIndexTitle: { en: 'Prices as an index: all On-Demand = 100 (no Region needed)', fr: 'Prix en indice : tout On-Demand = 100 (sans Région)' },
     priceUsdTitle: { en: 'Prices in dollars: m7i.large, us-east-1, Linux, list prices checked 2026-12-12', fr: 'Prix en dollars : m7i.large, us-east-1, Linux, prix publics relevés le 2026-12-12' },
+    chapterInstances: { en: 'Choosing an instance', fr: 'Choisir l’instance' },
     chapterPricing: { en: 'Pricing options', fr: 'Options de tarification' },
     chapterPlacement: { en: 'Placement groups', fr: 'Placement groups' },
     scenario: { en: 'Scenario', fr: 'Scénario' },
@@ -124,8 +125,8 @@
     pressSend: { en: 'Press **Run** (or `Enter`) to play the scenario.', fr: 'Appuyez sur **Lancer** (ou `Entrée`) pour jouer le scénario.' },
     min: { en: 'min', fr: 'min' },
     disclaimer: {
-      en: 'Teaching simulation, no AWS call. Rules and limits follow the AWS documentation (checked 2026-12-12); discounts are the averages AWS publishes; Spot prices, timings and dedicated prices are illustrative.',
-      fr: 'Simulation pédagogique, aucun appel AWS. Règles et limites conformes à la documentation AWS (vérifiée le 2026-12-12) ; remises = moyennes publiées par AWS ; prix Spot, durées et prix dédiés indicatifs.',
+      en: 'Teaching simulation, no AWS call. Rules and limits follow the AWS documentation (checked 2026-12-12 and 2026-12-13); discounts are the averages AWS publishes; Spot prices, timings and dedicated prices are illustrative.',
+      fr: 'Simulation pédagogique, aucun appel AWS. Règles et limites conformes à la documentation AWS (vérifiée les 2026-12-12 et 2026-12-13) ; remises = moyennes publiées par AWS ; prix Spot, durées et prix dédiés indicatifs.',
     },
     keys: {
       en: '← → scenes · 1–9, 0 jump · Home · Enter run · R reset',

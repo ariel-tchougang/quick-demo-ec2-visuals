@@ -29,6 +29,7 @@
       if (!own || !q.has(c.id)) return;
       const v = q.get(c.id);
       if (c.type === 'toggle') s[c.id] = v === '1' || v === 'true';
+      else if (c.type === 'text') s[c.id] = v.slice(0, 40);
       else if (c.type === 'select' && optionsOf(c, s).some(o => o.value === v)) s[c.id] = v;
     });
     return s;
@@ -68,6 +69,10 @@
         <input type="checkbox" data-ctl="${c.id}" ${s[c.id] ? 'checked' : ''}>
         <span class="switch" aria-hidden="true"></span>
         <span class="ctl-label">${md(tr(c.label))}</span></label>`;
+    }
+    if (c.type === 'text') {
+      return `<label class="ctl select"><span class="ctl-label">${md(tr(c.label))}</span>
+        <input type="text" class="text-in" data-ctl="${c.id}" value="${esc(s[c.id])}" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off"></label>`;
     }
     const opts = optionsOf(c, s).map(o =>
       `<option value="${esc(o.value)}" ${o.value === s[c.id] ? 'selected' : ''}>${esc(plain(tr(o.label)))}</option>`).join('');
@@ -150,7 +155,7 @@
     root.innerHTML = `${header()}
       <main class="layout">
         <aside class="side">
-          <div class="scene-num">${tr(sc.chapter === 'placement' ? UI.chapterPlacement : UI.chapterPricing)} · ${app.idx} / ${SCENES.length} · ${sc.minutes} ${tr(UI.min)}</div>
+          <div class="scene-num">${tr({ instances: UI.chapterInstances, pricing: UI.chapterPricing, placement: UI.chapterPlacement }[sc.chapter])} · ${app.idx} / ${SCENES.length} · ${sc.minutes} ${tr(UI.min)}</div>
           <h1>${md(tr(sc.title))}</h1>
           <section><h2>${tr(UI.scenario)}</h2><p>${md(tr(sc.story))}</p></section>
           <section><h2>${tr(UI.tryIt)}</h2><div class="controls">${sc.controls.map(c => renderControl(c, s)).join('')}</div></section>
@@ -260,6 +265,9 @@
     if (!id) return;
     const sc = scene();
     const s = stateOf(sc);
+    // A text control keeps its value without redrawing: a redraw here would swallow the click on
+    // Run that caused the blur. Enter or Run plays it.
+    if (e.target.type === 'text') { s[id] = e.target.value; return; }
     s[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     app.progress[sc.id] = 0;
     app.all = false;
@@ -269,7 +277,15 @@
   root.addEventListener('click', e => {
     const t = e.target.closest('button, [data-page]');
     if (!t) return;
-    if (t.hasAttribute('data-run')) run();
+    if (t.dataset.set) {
+      // A button in the stage that sets a control: data-set="name=m7i.large"
+      const sc = scene();
+      const i = t.dataset.set.indexOf('=');
+      stateOf(sc)[t.dataset.set.slice(0, i)] = t.dataset.set.slice(i + 1);
+      app.progress[sc.id] = 0;
+      app.all = false;
+      render();
+    } else if (t.hasAttribute('data-run')) run();
     else if (t.hasAttribute('data-reset')) reset();
     else if (t.dataset.page !== undefined) go(Number(t.dataset.page));
     else if (t.dataset.lang) setLang(t.dataset.lang);
@@ -290,6 +306,15 @@
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const tag = (e.target.tagName || '').toLowerCase();
+    // Enter in a text control: take the value and run.
+    if (tag === 'input' && e.target.type === 'text' && e.key === 'Enter' && e.target.dataset.ctl) {
+      const sc = scene();
+      stateOf(sc)[e.target.dataset.ctl] = e.target.value;
+      app.all = false;
+      run();
+      e.preventDefault();
+      return;
+    }
     if (['select', 'input', 'textarea'].indexOf(tag) !== -1) return;
     const d = digitOf(e);
     if (e.key === 'ArrowRight') { go(app.idx + 1); e.preventDefault(); }

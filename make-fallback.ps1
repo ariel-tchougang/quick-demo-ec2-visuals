@@ -19,7 +19,7 @@ $browser = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $browser) { throw 'Neither Edge nor Chrome found.' }
 
-$pages = 'overview', 'choose', 'ondemand', 'commit', 'layers', 'spot', 'tenancy', 'placement', 'cluster', 'spread', 'partition'
+$pages = 'overview', 'decode', 'families', 'processors', 'credits', 'choose', 'ondemand', 'commit', 'layers', 'spot', 'tenancy', 'placement', 'cluster', 'spread', 'partition'
 $page = 'file:///' + ((Join-Path $here 'index.html') -replace '\\', '/')
 $profile = Join-Path $env:TEMP 'ec2-visually-headless'
 

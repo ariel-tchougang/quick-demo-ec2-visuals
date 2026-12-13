@@ -68,7 +68,7 @@
     };
   }
 
-  // --- Scene 1: which option for which workload -------------------------------------------------
+  // --- Scene 5: which option for which workload -------------------------------------------------
 
   const OPTIONS = ['ondemand', 'savings', 'reserved', 'spot', 'dedicated', 'host'];
 
@@ -87,7 +87,7 @@
     return { fit, best: OPTIONS.filter(k => fit[k] === 'best') };
   }
 
-  // --- Scene 2: On-Demand, billed per second ----------------------------------------------------
+  // --- Scene 6: On-Demand, billed per second ----------------------------------------------------
 
   // 168 hours, Monday 00:00 first. 1 = running.
   function weekSchedule(kind) {
@@ -122,7 +122,7 @@
     };
   }
 
-  // --- Scene 3: the commitment ------------------------------------------------------------------
+  // --- Scene 7: the commitment ------------------------------------------------------------------
 
   const COMMIT_OPTIONS = ['od', 'std', 'conv', 'ec2sp', 'computesp'];
   // Does the discount still apply after the event?
@@ -170,7 +170,7 @@
     return { rows, ref, months, at, best: best.id };
   }
 
-  // --- Scene 4: cover the curve -----------------------------------------------------------------
+  // --- Scene 8: cover the curve -----------------------------------------------------------------
 
   // The coffee chain's steady fleet (web, loyalty app), instances per hour of the week.
   const DAY_SHAPE = [6, 6, 6, 6, 6, 6, 7, 10, 12, 14, 14, 16, 20, 20, 14, 14, 14, 14, 12, 12, 12, 8, 8, 6];
@@ -246,7 +246,7 @@
     });
   }
 
-  // --- Scene 5: Spot ----------------------------------------------------------------------------
+  // --- Scene 9: Spot ----------------------------------------------------------------------------
 
   // Six hours, one point per minute. Pool A (one instance type in one AZ) is reclaimed at minute
   // 150: On-Demand demand comes back. Its price also climbs gently from minute 100.
@@ -321,7 +321,7 @@
     };
   }
 
-  // --- Scene 6: tenancy -------------------------------------------------------------------------
+  // --- Scene 10: tenancy -------------------------------------------------------------------------
 
   // tenancy: shared | dedicated | host; n: instances; licence: included | byol (licences you own)
   function tenancy({ tenancy: t, n, licence }) {
@@ -493,7 +493,7 @@
     return { zones, azOf, rackOf, partOf, launched, refused: n - launched, f, A };
   }
 
-  // Scene 7: the strategies side by side, 12 instances in 1 or 3 AZs. Enough to see spread's
+  // Scene 11: the strategies side by side, 12 instances in 1 or 3 AZs. Enough to see spread's
   // limit of 7 per AZ, and the partitions as groups (2 instances of a partition per rack).
   function compare({ strategy, azs, failure }) {
     const n = 12;
@@ -509,7 +509,7 @@
     });
   }
 
-  // Scene 8: cluster, one AZ. launch: once | twice (n now, 4 more later).
+  // Scene 12: cluster, one AZ. launch: once | twice (n now, 4 more later).
   // An HPC job (sales forecast) that exchanges a lot between instances: time is illustrative.
   function cluster({ n, launch, failure }) {
     const count = Number(n);
@@ -522,14 +522,14 @@
     return { p, later, f, count, jobMin };
   }
 
-  // Scene 9: spread, in 1 or 3 AZs. failure: none | rack | az.
+  // Scene 13: spread, in 1 or 3 AZs. failure: none | rack | az.
   function spread({ n, azs, failure }) {
     const count = Number(n);
     const r = region({ strategy: 'spread', n: count, azs, racks: 8, slots: 6, seed: 20, failure });
     return Object.assign(r, { lost: r.f.lost.length, count, capacity: FACTS.spreadMaxPerAz * r.A });
   }
 
-  // Scene 10: partition. A Kafka-like cluster keeps 3 copies of each of its 24 topic partitions.
+  // Scene 14: partition. A Kafka-like cluster keeps 3 copies of each of its 24 topic partitions.
   // replicas: random | aware (broker.rack = the placement partition number) | az (broker.rack = the AZ)
   // azs: 1 | 3. failure: none | rack | az.
   function partition({ partitions, nodes, replicas, azs, failure }) {

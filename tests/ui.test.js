@@ -1,7 +1,7 @@
 'use strict';
 // Run from quick-demo-ec2-visuals/:  node --test
 // Loads the page scripts without a browser, then renders every scene for every combination of its
-// controls, in both languages and both price modes. Catches missing translations, "undefined",
+// controls (the samples of a text control), in both languages and both price modes. Catches missing translations, "undefined",
 // "NaN" and exceptions before they reach the projector.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -14,7 +14,7 @@ const ctx = { console, Math, JSON, Number, String, Array, Object, Set, Map, isFi
 ctx.window = ctx;
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-['i18n.js', 'engine.js', 'charts.js', 'scenes-pricing.js', 'scenes-placement.js', 'overview.js'].forEach(f => {
+['i18n.js', 'engine.js', 'instances.js', 'charts.js', 'scenes-instances.js', 'scenes-pricing.js', 'scenes-placement.js', 'overview.js'].forEach(f => {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 });
 const { SCENES, L, H, OVERVIEW } = ctx;
@@ -34,7 +34,7 @@ function walk(x, where, seen) {
 function combos(sc) {
   let out = [{}];
   sc.controls.forEach(c => {
-    const values = c.type === 'toggle' ? [false, true] : (typeof c.options === 'function' ? c.options({}) : c.options).map(o => o.value);
+    const values = c.type === 'toggle' ? [false, true] : c.type === 'text' ? c.samples : (typeof c.options === 'function' ? c.options({}) : c.options).map(o => o.value);
     const next = [];
     out.forEach(s => values.forEach(v => next.push(Object.assign({}, s, { [c.id]: v }))));
     out = next;
@@ -44,10 +44,11 @@ function combos(sc) {
 
 const bad = /undefined|NaN|\[object Object\]|Infinity/;
 
-test('ten scenes, unique ids, two chapters', () => {
-  assert.equal(SCENES.length, 10);
-  assert.equal(new Set(SCENES.map(s => s.id)).size, 10);
-  assert.deepEqual(Array.from(new Set(SCENES.map(s => s.chapter))), ['pricing', 'placement']);
+test('fourteen scenes, unique ids, three chapters in course order', () => {
+  assert.equal(SCENES.length, 14);
+  assert.equal(new Set(SCENES.map(s => s.id)).size, 14);
+  assert.deepEqual(Array.from(new Set(SCENES.map(s => s.chapter))), ['instances', 'pricing', 'placement']);
+  assert.deepEqual(Array.from(SCENES.filter(s => s.chapterStart), s => s.id), ['decode', 'choose', 'placement']);
 });
 
 test('every text exists in English and French', () => {
@@ -87,6 +88,7 @@ test('every scene renders every combination, in both languages and price modes',
 test('the default state of every scene is one of its options', () => {
   SCENES.forEach(sc => sc.controls.forEach(c => {
     if (c.type === 'toggle') return assert.equal(typeof c.default, 'boolean');
+    if (c.type === 'text') return assert.ok(c.samples.includes(c.default), `${sc.id}.${c.id}`);
     const values = (typeof c.options === 'function' ? c.options({}) : c.options).map(o => o.value);
     assert.ok(values.includes(c.default), `${sc.id}.${c.id}`);
   }));

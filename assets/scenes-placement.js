@@ -1,4 +1,4 @@
-/* Chapter 2, scenes 7-10: placement groups. The layouts come from engine.js. */
+/* Chapter 3, scenes 11-14: placement groups. The layouts come from engine.js. */
 (function (global) {
   'use strict';
 
@@ -66,7 +66,7 @@
     return reg.zones.length > 1 ? `<div class="az-row">${views}</div>` : views;
   }
 
-  // The failure control shared by scenes 7, 9 and 10.
+  // The failure control shared by scenes 11, 13 and 14.
   const failureControl = def => ({ id: 'failure', type: 'select', default: def, label: T('Failure', 'Panne'), options: [
     { value: 'none', label: T('None', 'Aucune') },
     { value: 'rack', label: T('💥 One rack (the worst one)', '💥 Une baie (la pire)') },
@@ -88,7 +88,7 @@
 
   const cpg = (strategy, name, extra) => `aws ec2 create-placement-group --group-name ${name} --strategy ${strategy}${extra || ''}`;
 
-  // --- Scene 7: side by side, in a Region ----------------------------------------------------------
+  // --- Scene 11: side by side, in a Region ----------------------------------------------------------
 
   // A banner built from sentences, each { en, fr }.
   const say = (kind, parts, params) => ({ kind, text: T(parts.map(x => x.en).join(' '), parts.map(x => x.fr).join(' ')), params });
@@ -217,7 +217,7 @@
     ],
   });
 
-  // --- Scene 8: cluster ---------------------------------------------------------------------------
+  // --- Scene 12: cluster ---------------------------------------------------------------------------
 
   SCENES.push({
     id: 'cluster',
@@ -272,7 +272,7 @@
     ],
   });
 
-  // --- Scene 9: spread ----------------------------------------------------------------------------
+  // --- Scene 13: spread ----------------------------------------------------------------------------
 
   SCENES.push({
     id: 'spread',
@@ -330,7 +330,7 @@
     ],
   });
 
-  // --- Scene 10: partition ------------------------------------------------------------------------
+  // --- Scene 14: partition ------------------------------------------------------------------------
 
   SCENES.push({
     id: 'partition',
